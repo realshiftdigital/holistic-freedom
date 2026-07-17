@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holistic Freedom: Quit Smoking Through The Chakras</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --root-color: #ef4444;
+            --sacral-color: #f97316;
+            --solar-color: #eab308;
+            --heart-color: #22c55e;
+            --throat-color: #06b6d4;
+            --third-eye-color: #6366f1;
+            --crown-color: #a855f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--throat-color), var(--heart-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Interactive Map Styles */
+        .visual-panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .instruction-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .body-silhouette {
+            position: relative;
+            width: 280px;
+            height: 520px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 140px 140px 40px 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+        }
+
+        .chakra-node {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .chakra-node::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            opacity: 0.4;
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.4; }
+            70% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .chakra-node:hover, .chakra-node.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px currentColor;
+        }
+
+        .chakra-label {
+            position: absolute;
+            left: 65px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 2px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .chakra-node:hover .chakra-label, .chakra-node.active .chakra-label {
+            opacity: 1;
+        }
+
+        /* Specific Chakra Colors */
+        #crown { background-color: var(--crown-color); color: var(--crown-color); }
+        #thirdeye { background-color: var(--third-eye-color); color: var(--third-eye-color); }
+        #throat { background-color: var(--throat-color); color: var(--throat-color); }
+        #heart { background-color: var(--heart-color); color: var(--heart-color); }
+        #solar { background-color: var(--solar-color); color: var(--solar-color); }
+        #sacral { background-color: var(--sacral-color); color: var(--sacral-color); }
+        #root { background-color: var(--root-color); color: var(--root-color); }
+
+        /* Content Panel Styles */
+        .content-panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            min-height: 500px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chakra-badge {
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .meta-info {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 25px;
+            border-left: 3px solid currentColor;
+            padding-left: 15px;
+        }
+
+        .block {
+            margin-bottom: 30px;
+        }
+
+        .block h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        .recipe-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .recipe-box strong {
+            color: var(--throat-color);
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Holistic Freedom</h1>
+        <p>Click the energy centers below to explore how nicotine affects your subtle anatomy and unlock natural remedies to quit.</p>
+    </header>
+
+    <div class="container">
+        <!-- LEFT: Interactive Map -->
+        <div class="visual-panel">
+            <div class="instruction-tag">✦ Click a chakra node to investigate ✦</div>
+            <div class="body-silhouette">
+                <div id="crown" class="chakra-node" onclick="showChakra('crown')"><span class="chakra-label">Crown Chakra</span></div>
+                <div id="thirdeye" class="chakra-node" onclick="showChakra('thirdeye')"><span class="chakra-label">Third Eye</span></div>
+                <div id="throat" class="chakra-node" onclick="showChakra('throat')"><span class="chakra-label">Throat Chakra</span></div>
+                <div id="heart" class="chakra-node" onclick="showChakra('heart')"><span class="chakra-label">Heart Chakra</span></div>
+                <div id="solar" class="chakra-node" onclick="showChakra('solar')"><span class="chakra-label">Solar Plexus</span></div>
+                <div id="sacral" class="chakra-node" onclick="showChakra('sacral')"><span class="chakra-label">Sacral Chakra</span></div>
+                <div id="root" class="chakra-node" onclick="showChakra('root')"><span class="chakra-label">Root Chakra</span></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Dynamic Educational Content -->
+        <div class="content-panel" id="content-display">
+            <!-- Default Content Loaded via JS -->
+        </div>
+    </div>
+
+    <script>
+        const chakraData = {
+            root: {
+                title: "Root Chakra (Muladhara)",
+                sanskrit: "Foundation, Grounding, Stability",
+                color: "var(--root-color)",
+                effect: "Smoking acts as an artificial anchor. When survival anxiety, stress, or vulnerability strikes, reaching for a cigarette provides a false sense of being grounded and heavy. Nicotine reliance stems from a root imbalance where you feel unsafe or unsupported in your own body.",
+                herbs: [
+                    "Ashwagandha Root: An adaptogen that lowers biological stress markers and balances cortisol surges common during early withdrawal.",
+                    "Burdock Root: Deeply grounding herb that helps physically purify toxins out of the bloodstream while stabilizing erratic energy."
+                ],
+                tea: "<strong>The Grounding Earth Decoction:</strong> Simmer 1 tsp of dried Burdock Root and 1 tsp of Ashwagandha root in 2 cups of water for 15 minutes. Drink in the morning to anchor your energy before cravings hit.",
+                foods: "Root vegetables (beets, sweet potatoes, carrots), garlic, ginger, and clean, iron-rich proteins that physically weigh your energy down into your feet.",
+                practice: "<strong>Barefoot Earthing & Squatting:</strong> When an acute craving hits, stand barefoot on real grass or soil for 5 minutes, breathing deliberately down into the soles of your feet, or hold a deep yogic squat (Malasana)."
+            },
+            sacral: {
+                title: "Sacral Chakra (Svadhisthana)",
+                sanskrit: "Pleasure, Adaptability, Flow",
+                color: "var(--sacral-color)",
+                effect: "Smoking hijacks the pleasure center of the brain. Nicotine delivers rapid bursts of dopamine, tricking the Sacral Chakra into a state of chemical dependence for joy, comfort, and sensory satisfaction. Without it, early sobriety can feel gray and emotionally dry.",
+                herbs: [
+                    "Damiana: Historically used to soothe nervous exhaustion, balance mood swings, and naturally lift spirits during chemical detox.",
+                    "Oat Straw: Gently nourishes a frayed nervous system, easing the irritability and sensory sensitivity that comes with quitting."
+                ],
+                tea: "<strong>Sensory Nectar Blend:</strong> Steep 1 tbsp of Oat Straw and 1 tsp of Damiana in hot water for 10 minutes. Add a dash of raw honey to stimulate natural pleasure pathways safely.",
+                foods: "Hydrating orange foods like oranges, mangoes, carrots, and sweet bell peppers, alongside clear spring water to flush cellular residue out of your tissues.",
+                practice: "<strong>Creative Interventions:</strong> Break the ritual loop. If you always smoke with your hands, replace the movement by painting, playing an instrument, using a sensory stress ball, or washing your hands in warm water."
+            },
+            solar: {
+                title: "Solar Plexus (Manipura)",
+                sanskrit: "Willpower, Personal Power, Autonomy",
+                color: "var(--solar-color)",
+                effect: "Addiction systematically weakens your personal boundaries. Every time you try to resist a cigarette but give in, it compromises the fire of your Solar Plexus, eroding self-trust and making you feel powerless to an external substance.",
+                herbs: [
+                    "Licorice Root: Exceptionally useful because chewing on raw licorice sticks mimics the hand-to-mouth physical fixation while naturally supporting the adrenal glands.",
+                    "Holy Basil (Tulsi): Guards your energetic boundaries, providing clarity, resilience, and personal fortification."
+                ],
+                tea: "<strong>The Warrior's Shield:</strong> Steep 1 tbsp of Holy Basil leaves with half a stick of licorice root. Drink this whenever you feel your willpower slipping or when mental exhaustion sets in.",
+                foods: "Complex yellow grains and foods like oats, quinoa, yellow squashes, and bananas that provide stable, long-lasting physical stamina without insulin crashes.",
+                practice: "<strong>Breath of Fire (Kapalabhati):</strong> If you feel sluggish or passive against a craving, perform 30 rapid, rhythmic abdominal pumps via the nose to stoke your internal digestive and spiritual fire."
+            },
+            heart: {
+                title: "Heart Chakra (Anahata)",
+                sanskrit: "Love, Grief, Compassion",
+                color: "var(--heart-color)",
+                effect: "The lungs and chest reside in the heart chakra's kingdom. Smoking creates a physical and energetic 'smoke screen' to coat the lungs. Subconsciously, people often smoke to numb deep, unexpressed grief, heavy sadness, or to shield themselves from emotional vulnerability.",
+                herbs: [
+                    "Mullein Leaf: The ultimate lung tonic. It works physically to break up congestion, soothe raw respiratory tracts, and gently expel trapped tars.",
+                    "Hawthorn Berry: Protects the physical cardiovascular system from the constrictive side-effects of nicotine while comforting the emotional heart."
+                ],
+                tea: "<strong>Lung Clearance & Comfort Brew:</strong> Steep 1 tbsp of dried Mullein Leaf and 1 tsp of Hawthorn Berries in boiling water for 12 minutes. Filter carefully (mullein has tiny hairs) to clear physical and emotional congestions.",
+                foods: "Fresh leafy green greens (kale, spinach, broccoli), green apples, celery, and foods rich in chlorophyll to rapidly oxygenate lung tissues.",
+                practice: "<strong>Supported Heart Openers:</strong> Lie on your back over a rolled blanket placed vertically right between your shoulder blades. Let your arms fall wide out to the sides, breathing completely down into the deep recesses of your lungs."
+            },
+            throat: {
+                title: "Throat Chakra (Vishuddha)",
+                sanskrit: "Truth, Authentic Expression, Communication",
+                color: "var(--throat-color)",
+                effect: "Smoking is intimately tied to an oral fixation and the throat. People frequently smoke to buy time when anxious, 'swallowing' their words, stress, or anger rather than speaking them honestly. Smoke physically constricts the vocal cords and dulls clear expression.",
+                herbs: [
+                    "Peppermint: Cools the throat, cuts the physical craving for smoke, and leaves a clean, crisp sensation that satisfies the mouth.",
+                    "Slippery Elm Bark: Coats, lubricates, and repairs the vocal tract and lining of the throat damaged by hot smoke."
+                ],
+                tea: "<strong>Vocal Rescue & Soothe:</strong> Mix 1 tsp of Slippery Elm powder with hot water, adding a drop of pure peppermint extract. It provides immediate throat coating and quenches the immediate physical urge to puff.",
+                foods: "Tart and lubricating foods like lemons, limes, raw honey, and warm herbal broths that cleanse the palate and change the ph of the mouth.",
+                practice: "<strong>Lion's Breath & Truth Journaling:</strong> When stressed, instead of lighting a cigarette to suppress your reaction, open your mouth wide, stick out your tongue, and exhale sharply with an audible 'haaaa' sound to clear stuck throat energy."
+            },
+            thirdeye: {
+                title: "Third Eye Chakra (Ajna)",
+                sanskrit: "Intuition, Perception, Mental Clarity",
+                color: "var(--third-eye-color)",
+                effect: "Nicotine alters brain chemistry rapidly, creating a temporary, artificial sense of focus followed by a long chemical crash. Over time, it blankets the mind in a dense fog, impairing deep intuition and replacing your natural psychic clarity with substance-driven patterns.",
+                herbs: [
+                    "Gotu Kola: Celebrated for centuries to improve memory, clear away systemic brain fog, and re-balance neurotransmitters.",
+                    "Skullcap: Reduces the intense mental chatter, over-thinking, and psychological insomnia associated with nicotine withdrawal."
+                ],
+                tea: "<strong>Mental Clarity Fusion:</strong> Combine 1 tsp of Gotu Kola and 1 tsp of Skullcap in hot water for 10 minutes. Drink before bed to quiet an anxious, craving mind.",
+                foods: "Dark purple foods like blueberries, blackberries, purple grapes, and foods rich in omega-3 fatty acids (chia seeds, walnuts) to restore compromised brain health.",
+                practice: "<strong>Trataka (Candle Gazing):</strong> Steady your mind by staring softly at the flame of a natural beeswax candle for 2-3 minutes without blinking, pulling your scattered attention back to a single point."
+            },
+            crown: {
+                title: "Crown Chakra (Sahasrara)",
+                sanskrit: "Spiritual Connection, Higher Consciousness",
+                color: "var(--crown-color)",
+                effect: "Addiction creates a loop where a physical chemical controls your state of mind, disconnecting you from your highest potential. Clearing this chakra helps you remember that your essence is entirely free, boundless, and unchained by physical habits.",
+                herbs: [
+                    "Lavender: Calms the entire nervous system, facilitating access to meditative states and peaceful cosmic alignment.",
+                    "Rosemary: Promotes higher cerebral circulation, helping clear out old mental conditioning."
+                ],
+                tea: "<strong>Elevating Lavender Infusion:</strong> Add a pinch of culinary lavender and fresh rosemary to clean boiling water. Drink mindfully while setting an intention of sovereignty and freedom.",
+                foods: "The crown thrives on non-physical nourishment: fasting, clean air, pure water, sunlight, and a period of silence away from sensory inputs.",
+                practice: "<strong>Sovereignty Affirmation:</strong> Sit quietly for 5 minutes. Place your left hand over your heart and right hand on your head, repeating: 'I am completely sovereign. No substance holds power over my body, mind, or breath.'"
+            }
+        };
+
+        function showChakra(key) {
+            // Remove active classes
+            document.querySelectorAll('.chakra-node').forEach(node => node.classList.remove('active'));
+            
+            // Add active class to clicked node
+            document.getElementById(key).classList.add('active');
+
+            const data = chakraData[key];
+            const contentPanel = document.getElementById('content-display');
+
+            // Apply custom text color for the title matching the chakra
+            contentPanel.innerHTML = `
+                <div class="section-title" style="color: ${data.color}">
+                    <h2>${data.title}</h2>
+                    <span class="chakra-badge" style="background-color: ${data.color}">Active View</span>
+                </div>
+                <div class="meta-info" style="color: ${data.color}">Focus: ${data.sanskrit}</div>
+                
+                <div class="block">
+                    <h3>How Smoking Affects This Center</h3>
+                    <p>${data.effect}</p>
+                </div>
+
+                <div class="block">
+                    <h3>Holistic Withdrawal Herbs</h3>
+                    <ul>
+                        ${data.herbs.map(herb => `<li style="color: ${data.color}">${herb}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="block">
+                    <h3>Targeted Healing Tea</h3>
+                    <div class="recipe-box">
+                        ${data.tea}
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h3>Nourishing Foods</h3>
+                    <p>${data.foods}</p>
+                </div>
+
+                <div class="block">
+                    <h3>Somatic & Mindfulness Practice</h3>
+                    <p>${data.practice}</p>
+                </div>
+            `;
+        }
+
+        // Initialize with Heart Chakra on load
+        window.onload = () => {
+            showChakra('heart');
+        };
+    </script>
+</body>
+</html>
